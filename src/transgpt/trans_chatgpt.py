@@ -31,6 +31,7 @@ CHATGPT_55 = "gpt-5.5"
 CHATGPT_56_LUNA = "gpt-5.6-luna"
 CHATGPT_56_TERRA = "gpt-5.6-terra"
 CHATGPT_56_SOL = "gpt-5.6-sol"
+CHATGPT_61_SOL = "gpt-6.1-sol"
 
 HTTP_PROXY = "HTTP_PROXY"
 HTTPS_PROXY = "HTTPS_PROXY"
