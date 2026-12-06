@@ -42,7 +42,10 @@ def trans(content, api_id, api_key,
                             openai_model    : 仅 ChatGPT 有用：OpenAPI 接口的大模型
                             proxy_ip        : 仅 ChatGPT 有用：网络代理服务 IP
                             proxy_port      : 仅 ChatGPT 有用：网络代理服务端口
-                            response_format : 仅 ChatGPT 有用：ChatGPT-4o-mini 模型的新特性，支持返回内容格式化为 json_schema
+                            response_format : 仅 ChatGPT 有用：原生响应格式，例如 json_object
+                            json_schema     : 仅 ChatGPT 有用：启用严格结构化输出的 JSON Schema
+                            max_completion_tokens : 仅 ChatGPT 有用：单次请求生成 token 上限
+                            reasoning_effort : 仅 ChatGPT 有用：支持该参数的模型的推理强度
     :return: 已翻译文本
     """
 
@@ -52,11 +55,14 @@ def trans(content, api_id, api_key,
         client = BaiduTranslation(api_id, api_key, api_url, cut_len)
 
     elif platform == CHATGPT :
-        openai_model = args.get(ARG_OPENAI_MODEL) or CHATGPT_4o_MINI
+        openai_model = args.get(ARG_OPENAI_MODEL)
         proxy_ip = args.get(ARG_PROXY_IP) or LOCALHOST
         proxy_port = args.get(ARG_PROXY_PORT) or 0
         response_format = args.get(ARG_RSP_FORMAT)
-        client = ChatgptTranslation(api_key, openai_model, proxy_ip, proxy_port, cut_len, response_format)
+        client = ChatgptTranslation(
+            api_key, openai_model, proxy_ip, proxy_port, cut_len, response_format,
+            json_schema=args.get(ARG_JSON_SCHEMA),
+        )
     
     else :
         region = args.get(ARG_REGION) or GZ_REGION
@@ -65,6 +71,6 @@ def trans(content, api_id, api_key,
     trans_content = client.translate(content, from_lang, to_lang, savepath, oncesave, args)
     log.info(f"文本翻译完成")
     if savepath :
-        log.info("翻译文本已%s存储到: %s" % ('' if oncesave else '分段', savepath))
+        log.info("翻译文本已存储到: %s" % savepath)
     return trans_content
     
